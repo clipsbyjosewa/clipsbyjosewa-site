@@ -34,6 +34,7 @@
     var running = false;
     var wantLoop = false;
     var started = false;
+    var auto = st.hasAttribute("data-auto");   /* hero clip: the caption preview loops on load */
 
     cap.setAttribute("aria-hidden", "true");
     v.controls = false;
@@ -74,6 +75,7 @@
 
     function run(loop) {
       if (started || running) return;
+      if (auto && reduce) return;       /* reduced motion: the static first line stays */
       running = true;
       wantLoop = !!loop;
       if (reduce) {
@@ -117,7 +119,12 @@
     btn.addEventListener("focus", function () { run(false); });
     btn.addEventListener("blur", function () { if (!wantLoop) stop(); });
 
-    if (canHover) {
+    if (auto) {
+      st.addEventListener("click", function (e) {
+        if (!e.target.closest(".play")) startVideo();
+      });
+      run(true);
+    } else if (canHover) {
       st.addEventListener("pointerenter", function () { run(true); });
       st.addEventListener("pointerleave", function () { wantLoop = false; stop(); });
       st.addEventListener("click", function (e) {
