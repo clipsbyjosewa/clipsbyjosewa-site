@@ -8,6 +8,15 @@
     return path.split(".").reduce(function (a, k) { return a && a[k]; }, o);
   }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  /* run fn once, when el is within `margin` of the viewport (or at once without IntersectionObserver) */
+  function near(el, fn, margin) {
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); fn(); }
+    }, { rootMargin: margin || "150% 0px" });
+    io.observe(el);
+  }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 
   /* Facts block -> page */
@@ -117,6 +126,13 @@
       }).observe(hero);
     }
   })();
+
+  /* ---------- Streamers: the chat loop is built when the section is close (the HTML holds one copy) ---------- */
+  near(d.querySelector(".chat"), function () {
+    var ch = d.querySelector(".chat"), ul = ch.querySelector(".chat__list");
+    [].slice.call(ul.children).forEach(function (li) { ul.appendChild(li.cloneNode(true)); });
+    ch.classList.add("live");
+  });
 
   /* ---------- Streamers: viewer count ticks ---------- */
   (function () {
@@ -229,7 +245,7 @@
   }
 
   /* ---------- Exhibit clips: hover caption preview, click to play (nothing loads before a click) ---------- */
-  d.querySelectorAll(".stage").forEach(function (st) {
+  near(d.querySelector(".proof"), function () { d.querySelectorAll(".stage").forEach(function (st) {
     var key = st.getAttribute("data-cap");
     if (!key || !C[key]) return;
     var cap = st.querySelector(".cap");
@@ -285,5 +301,5 @@
         if (engine.running()) stopPreview(); else preview(false);
       });
     }
-  });
+  }); }, "200% 0px");
 })();
