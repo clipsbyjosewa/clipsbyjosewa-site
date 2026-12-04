@@ -50,7 +50,7 @@ a{color:inherit}
 /* Crop-corner cursor, desktop only, over clip frames */
 .cur{display:none}
 @media (hover:hover) and (pointer:fine){
-  .js-on .cur{display:block;position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:70;pointer-events:none;opacity:0;transition:opacity .12s linear;will-change:transform;
+  .js-on .cur{display:block;position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:70;pointer-events:none;opacity:0;transition:opacity .12s linear;
     --c:var(--y);
     background:
       linear-gradient(var(--c),var(--c)) 0 0/14px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 14px,
@@ -200,7 +200,8 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
 .slot{position:relative;--a:1}
 .card{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#26261e,#14140f);
   clip-path:inset(calc(34.2%*(1 - var(--a))) 0 calc(34.2%*(1 - var(--a))) 0);
-  box-shadow:inset 0 0 0 1px rgb(242 239 230 / .3),inset 0 0 0 2px rgb(255 230 0 / calc(1 - var(--a)))}
+  box-shadow:inset 0 0 0 1px rgb(242 239 230 / .3)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px var(--y);opacity:calc(1 - var(--a))}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card__cap{position:absolute;left:0;right:0;top:79%;margin:0;padding:0 7%;text-align:center;font:800 var(--cf,11px)/1.14 var(--text);color:#fff;-webkit-text-stroke:calc(var(--cf,11px)*.08) #000;paint-order:stroke fill}
 .card__cap span{display:inline-block;--k:clamp(0,calc((var(--p) - var(--c0,.58) - var(--i)*.035)*30),1);opacity:var(--k);transform:scale(calc(.7 + .3*var(--k)))}
@@ -477,6 +478,12 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
   /* Section reveals: a wipe, like an edit cut */
   .js-on .rv{clip-path:inset(0 100% 0 0);transition:clip-path .85s var(--cut) var(--d,0s)}
   .js-on .rv.in{clip-path:inset(-25% -6% -25% -6%)}
+
+  /* Layers only while they animate: the story while it is on screen, the cursor while it shows */
+  .story.is-live .sd .slot,.story.is-live .mk,.story.is-live .seg,.story.is-live .card::after,.story.is-live .card__cap span,.story.is-live .step::before,.story.is-live .bars .sp::after{will-change:transform,opacity}
+  .cur.on{will-change:transform}
+  /* Loops pause while their section is off screen (script.js toggles .off) */
+  .str.off *,.str.off *::before,.str.off *::after,.marq.off .marq__t,.hero.off .rec,.hero.off .mon__ph{animation-play-state:paused}
 
   /* Marquee, slow */
   .marq__t{animation:marq 80s linear infinite}
