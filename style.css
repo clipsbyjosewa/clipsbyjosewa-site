@@ -24,7 +24,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--ink)}
-body{margin:0;background:var(--ink);color:var(--paper);font:500 16px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--paper);font:500 16px/1.6 var(--text);-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
@@ -138,6 +138,7 @@ h1 .tape::after{content:"";position:absolute;left:0;right:0;top:100%;height:.09e
 .l3__tag{display:inline-block;background:var(--y);color:var(--ink);padding:2px 8px;margin:-24px 0 6px -12px;position:relative;top:0}
 .l3__body{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s3)}
 .l3__num{font:400 clamp(40px,9.5cqw,64px)/1 var(--display);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.l3__num::after{content:attr(data-final);display:block;height:0;overflow:hidden;visibility:hidden}
 .l3__txt{font-size:12px;line-height:1.35;color:var(--mute);max-width:24ch}
 
 /* Shared clip frame, caption layer and play control */
@@ -173,7 +174,7 @@ video::-webkit-media-controls-loading-panel,video::-internal-media-controls-load
 .marq__t{display:flex;width:max-content;padding:.1em 0 .04em;font:400 clamp(34px,6.4vw,92px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
 
 /* ============ Scroll story: From VOD to Short ============ */
-.story{--p:1;position:relative}
+.story{--p:1;position:relative;overflow-x:clip}
 .story__pin{padding:var(--s8) 0}
 .story__top{display:grid;gap:var(--s6)}
 .story__title .label{margin:0 0 var(--s2);color:var(--mute)}
@@ -442,7 +443,7 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
   .sd .slot{height:var(--ch);aspect-ratio:9/16;--cf:calc(var(--ch)*.05625);--a:clamp(0,calc((var(--p) - var(--ta))*7),1);--c0:.58;z-index:2;
     transform:translate(calc(var(--dx,0px)*(1 - var(--a))),calc(var(--dy,0px)*(1 - var(--a)) - 16px*(var(--a) - var(--l))))
       scale(calc(var(--s0,1) + (1 - var(--s0,1))*var(--a))) rotate(calc((1 - var(--a))*-6deg))}
-  .stamp--d{position:absolute;right:0;bottom:6px;margin:0;opacity:var(--l);transform:rotate(-4deg) scale(calc(1.5 - .5*var(--l)));z-index:3}
+  .stamp--d{position:absolute;transform-origin:100% 100%;right:0;bottom:6px;margin:0;opacity:var(--l);transform:rotate(-4deg) scale(calc(1.5 - .5*var(--l)));z-index:3}
   @media (max-width:1099.98px){.cards{padding-right:26vw}.stamp--d{font-size:15px;padding:6px 12px;border-width:2px}}
 }
 @media (min-width:900px){
