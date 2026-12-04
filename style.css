@@ -221,6 +221,9 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
 .mv--3 .card__cap span{--k:clamp(0,calc((var(--p) - var(--c0) - var(--i)*.13)*9),1)}
 .mv--4{--l:clamp(0,calc((var(--p) - .3)*3),1)}
 .mv--4 .stamp--m{opacity:var(--l);transform:rotate(-4deg) scale(calc(1.5 - .5*var(--l)))}
+.stamp span{display:block}
+.stamp small{display:block;margin-top:5px;font:800 max(9px,.5em)/1.2 var(--text);letter-spacing:.12em}
+.step h3 .g{display:block;margin-top:6px;font:800 11px/1.2 var(--text);letter-spacing:.1em;color:var(--y)}
 
 /* ============ STREAMERS: the biggest section, own visual mode ============ */
 .str{position:relative;isolation:isolate;overflow:clip;background:#08090b;border-top:2px solid var(--paper);padding:var(--s9) 0 var(--s9)}
