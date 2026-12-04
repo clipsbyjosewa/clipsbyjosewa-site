@@ -148,33 +148,46 @@
     }).observe(d.querySelector("#streamers"));
   })();
 
-  /* ---------- Section reveals: wipe like an edit cut. Checked on scroll, and only inside sections
-     near the viewport: reading a rect inside a content-visibility section would force its layout ---------- */
-  var pend = reduce ? [] : [].slice.call(d.querySelectorAll(".rv")).map(function (e) { return { e: e, s: e.closest("section") || d.body }; });
-  function reveal(vh) {
-    if (!pend.length) return;
-    var near = new Map();
-    pend.forEach(function (o) { if (!near.has(o.s)) near.set(o.s, o.s.getBoundingClientRect().top < vh * 1.3 && o.s.getBoundingClientRect().bottom > -vh * .3); });
-    var live = pend.filter(function (o) { return near.get(o.s); });
-    if (!live.length) return;
-    var tops = live.map(function (o) { return o.e.getBoundingClientRect().top; });
-    live.forEach(function (o, i) { if (tops[i] < vh * .9) o.e.classList.add("in"); });
-    pend = pend.filter(function (o) { return !o.e.classList.contains("in"); });
+  /* ---------- One frame scheduler. Scroll effects and the cursor write together, once per frame,
+     and nothing in it reads layout: geometry is cached below and refreshed when sizes change ---------- */
+  var pendF = { s: false, c: false }, qF = false;
+  function tick() {
+    qF = false;
+    if (pendF.s) { pendF.s = false; update(); }
+    if (pendF.c) { pendF.c = false; moveCursor(); }
   }
+  function sched(k) { pendF[k] = true; if (!qF) { qF = true; requestAnimationFrame(tick); } }
+
+  /* ---------- Section reveals: a wipe like an edit cut. IntersectionObserver, so no rect reads on scroll.
+     A zero-size rect means the section is still skipped (content-visibility): wait for it ---------- */
+  (function () {
+    if (reduce) return;
+    var rvs = d.querySelectorAll(".rv");
+    if (!("IntersectionObserver" in window)) { [].forEach.call(rvs, function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var r = e.boundingClientRect;
+        if (!r.width && !r.height) return;
+        if (e.isIntersecting || r.top < (e.rootBounds ? e.rootBounds.bottom : innerHeight * .9)) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    [].forEach.call(rvs, function (e) { io.observe(e); });
+  })();
 
   /* ---------- Scroll: playhead, pinned story, stacked mobile steps ---------- */
   var ph = d.querySelector(".playhead");
   var story = d.querySelector("[data-story]");
   var mvs = [].slice.call(d.querySelectorAll("[data-mv]"));
   var wide = matchMedia("(min-width: 900px)");
-  var lastStep = 0;
+  var lastStep = 0, lastP = -1, lastS = -1;
+  var G = { vh: innerHeight, doc: 0, top: 0, h: 0, mv: [] };   /* cached geometry, in page coordinates */
 
   function pos(el, rootEl) {
     var x = 0, y = 0;
     while (el && el !== rootEl) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
     return { x: x, y: y };
   }
-  function measure() {
+  function measure() {              /* where each card flies in from: only on resize / layout change */
     var sd = story.querySelector(".sd");
     if (!wide.matches || !sd) return;
     var slots = sd.querySelectorAll(".slot"), segs = sd.querySelectorAll(".seg");
@@ -186,38 +199,49 @@
       s.style.setProperty("--s0", (g.offsetWidth / s.offsetWidth).toFixed(4));
     });
   }
+  /* The only place scroll geometry is read. Runs on resize, after load, and from ResizeObserver
+     (which fires after layout, so the reads are free). The stacked mini visuals only have boxes once
+     the story is rendered, so they are read only while it is near the viewport. */
+  function geo() {
+    G.vh = innerHeight; G.doc = root.scrollHeight;
+    var r = story.getBoundingClientRect(); G.top = r.top + scrollY; G.h = r.height;
+    if (!wide.matches && r.bottom > -G.vh * .6 && r.top < G.vh * 1.6) {
+      G.mv = mvs.map(function (m) { var q = m.getBoundingClientRect(); return { el: m, top: q.top + scrollY, h: q.height, p: -1 }; });
+    }
+    sched("s");
+  }
 
   function update() {
-    var vh = innerHeight;
-    reveal(vh);
-    var max = root.scrollHeight - vh;
-    ph.style.setProperty("--s", max > 0 ? clamp(scrollY / max, 0, 1).toFixed(4) : "0");
+    var y = scrollY, vh = G.vh, max = G.doc - vh;
+    var s = max > 0 ? Math.round(clamp(y / max, 0, 1) * 10000) / 10000 : 0;
+    if (s !== lastS) { lastS = s; ph.style.setProperty("--s", s.toFixed(4)); }
+    if (!G.h) return;                               /* geometry not measured yet */
     if (wide.matches) {
-      var r = story.getBoundingClientRect();
-      var p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+      var p = Math.round(clamp((y - G.top) / Math.max(1, G.h - vh), 0, 1) * 10000) / 10000;
+      if (p === lastP) return;                      /* off-screen or still: nothing to write */
+      lastP = p;
       story.style.setProperty("--p", p.toFixed(4));
       var step = p < .02 ? 0 : p < .26 ? 1 : p < .52 ? 2 : p < .76 ? 3 : 4;
       if (step !== lastStep) { lastStep = step; story.setAttribute("data-step", step); }
     } else {
-      var sr = story.getBoundingClientRect();
-      if (sr.top > vh * 1.3 || sr.bottom < -vh * .3) return;
-      var rects = mvs.map(function (m) { return m.getBoundingClientRect(); });
-      mvs.forEach(function (m, i) {
-        var q = rects[i];
-        if (q.bottom < -50 || q.top > vh + 50) return;
-        m.style.setProperty("--p", clamp((vh * .92 - q.top) / (q.height + vh * .4), 0, 1).toFixed(4));
+      if (y + vh < G.top - vh * .3 || y > G.top + G.h + vh * .3) return;
+      G.mv.forEach(function (m) {
+        var top = m.top - y;
+        if (top + m.h < -50 || top > vh + 50) return;
+        var v = Math.round(clamp((vh * .92 - top) / (m.h + vh * .4), 0, 1) * 10000) / 10000;
+        if (v !== m.p) { m.p = v; m.el.style.setProperty("--p", v.toFixed(4)); }
       });
     }
   }
 
-  var queued = false;
-  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; update(); }); } }
+  function onScroll() { sched("s"); }
 
   function layout() {
     if (reduce) { story.removeAttribute("data-mo"); return; }
+    lastP = -1;
     if (wide.matches) { story.setAttribute("data-mo", ""); if (!story.style.getPropertyValue("--p")) story.style.setProperty("--p", "0"); }
     else { story.removeAttribute("data-mo"); story.style.removeProperty("--p"); }
-    measure(); update();
+    measure(); geo();
   }
   function idle(fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else setTimeout(fn, 300); }
 
@@ -228,18 +252,49 @@
     /* no layout reads before the first paint is settled: set the starting state, then measure when idle */
     if (wide.matches) { story.setAttribute("data-mo", ""); story.style.setProperty("--p", "0"); }
     addEventListener("load", function () { idle(layout); });
+    if ("ResizeObserver" in window) {
+      var roFirst = true;                           /* the first callback only reports the initial sizes */
+      var ro = new ResizeObserver(function () { if (roFirst) { roFirst = false; return; } geo(); });
+      ro.observe(story); ro.observe(d.body);
+    }
+    if ("IntersectionObserver" in window) {
+      /* will-change only while the story is on screen; the stacked mini visuals are read once it is near */
+      new IntersectionObserver(function (es) {
+        var on = es[0].isIntersecting;
+        story.classList.toggle("is-live", on);
+        if (on && !wide.matches) geo();
+      }, { rootMargin: "50% 0px" }).observe(story);
+      /* pause the looping animations (chat, marquees, rig) while their section is off screen */
+      var po = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle("off", !e.isIntersecting); });
+      }, { rootMargin: "10% 0px" });
+      d.querySelectorAll(".hero, .str, .marq").forEach(function (e) { po.observe(e); });
+      /* Once the visitor starts scrolling, lay out the sections still skipped by content-visibility
+         while the main thread is idle, 2.5 screens ahead, instead of all at once as each one arrives */
+      addEventListener("scroll", function () {
+        var wio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            wio.unobserve(e.target);
+            idle(function () { e.target.style.contentVisibility = "visible"; });
+          });
+        }, { rootMargin: "250% 0px" });
+        d.querySelectorAll(".str, .proof, .band, .how, .final, .story").forEach(function (e) { wio.observe(e); });
+      }, { once: true, passive: true });
+    }
   } else {
     ph.style.display = "none";
   }
 
   /* ---------- Cursor: crop-corner crosshair over clip frames, desktop only ---------- */
+  var cur = d.querySelector(".cur"), cx = 0, cy = 0;
+  function moveCursor() { cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)"; }
   if (canHover) {
-    var cur = d.querySelector(".cur"), cx = 0, cy = 0, cq = false;
     d.addEventListener("pointermove", function (e) {
       cx = e.clientX; cy = e.clientY;
       var t = e.target.closest && e.target.closest("[data-cur]");
       cur.classList.toggle("on", !!t && !t.classList.contains("is-playing"));
-      if (!cq) { cq = true; requestAnimationFrame(function () { cq = false; cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)"; }); }
+      sched("c");
     }, { passive: true });
     d.addEventListener("pointerleave", function () { cur.classList.remove("on"); });
   }
