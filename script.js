@@ -89,7 +89,7 @@
     var sh = hero.querySelector('[data-hero-cap="short"]');
     var num = hero.querySelector("[data-count]");
     var tc = hero.querySelector("[data-tc]");
-    var finalTxt = hero.querySelector(".l3 .sr").textContent;
+    var finalTxt = num.textContent;
     num.textContent = finalTxt;
     if (reduce) return;               /* static final state: first caption line, full number */
 
@@ -97,6 +97,7 @@
     var shCap = new Cap(sh, C.a.ev);
     var n = parseInt(finalTxt.replace(/\D/g, ""), 10), plus = /\+\s*$/.test(finalTxt);
     num.textContent = "0";
+    num.setAttribute("aria-hidden", "true");   /* the ticking number is not announced; the final one is */
 
     function started() {
       var late = Math.max(0, performance.now() - (window.__run || performance.now()));
@@ -110,7 +111,7 @@
         var k = clamp((now - t) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
         num.textContent = fmt(Math.round(n * e)) + (k >= 1 && plus ? "+" : "");
         if (k < 1) requestAnimationFrame(step);
-        else num.textContent = finalTxt;
+        else { num.textContent = finalTxt; num.removeAttribute("aria-hidden"); }
       })(t);
     }
     started();
