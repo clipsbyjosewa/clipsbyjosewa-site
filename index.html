@@ -53,14 +53,17 @@ PRICE SLOT (switched off, nothing renders):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/media/poster-a.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="/media/vod-frame.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-500.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = "js";</script>
 <link rel="stylesheet" href="/style.css">
+<script>if(!location.hash){var r=document.documentElement;r.classList.add("cvh");setTimeout(function(){r.classList.remove("cvh")},1800)}</script>
 </head>
 <body>
+<div class="playhead" aria-hidden="true"><i></i></div>
+<div class="cur" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="mast">
@@ -72,107 +75,289 @@ PRICE SLOT (switched off, nothing renders):
 
 <main id="main">
 
-  <!-- 1. HEADLINE, SUB-LINE, EXHIBIT A, CALL TO ACTION -->
+  <!-- 1. HERO: broadcast monitor. Long frame in, vertical Short out. -->
   <section class="hero" aria-labelledby="h1">
     <div class="wrap hero__grid">
 
-      <div class="hero__head">
-        <h1 id="h1"><span class="ln">Shorts for</span> <span class="ln">crime, news</span> <span class="ln">and talk</span> <span class="ln">podcasts,</span> <span class="ln hl">done for you.</span></h1>
+      <div class="hero__copy">
+        <p class="label hero__kicker"><span class="rec" aria-hidden="true"></span>Case file 001 / Long form in, Shorts out</p>
+        <h1 id="h1"><span class="ln">Shorts for</span> <span class="ln">crime, news</span> <span class="ln">and talk</span> <span class="ln">podcasts,</span> <span class="ln tape">done for you.</span></h1>
         <p class="lead">Vertical clips from your episodes and streams, captioned, titled and ready to post.</p>
       </div>
 
-      <figure class="ex ex--a" id="exhibit-a">
-        <div class="ex__media">
-          <div class="stage" data-cap="a" data-auto>
-            <video preload="none" playsinline controls poster="/media/poster-a.jpg" width="720" height="1280" aria-label="Exhibit A, a Reel for Original Gangsters News, 1 minute 21 seconds">
-              <source src="/media/exhibit-a.mp4" type="video/mp4">
-              <track kind="captions" src="/media/exhibit-a.vtt" srclang="en" label="English">
-              <a href="https://www.facebook.com/reel/1133912412333545">Watch Exhibit A on Facebook</a>
-            </video>
-            <p class="cap"><span class="w y">It</span> <span class="w">was</span> <span class="w">a</span><br><span class="w">professional</span> <span class="w">hit,</span></p>
-            <span class="load" aria-hidden="true">Loading</span>
-            <button class="play" type="button"><span class="sr">Play Exhibit A, 1 minute 21 seconds</span></button>
+      <div class="desk">
+        <div class="mon" data-mon>
+          <div class="mon__screen">
+            <img src="/media/vod-frame.jpg" width="1120" height="630" alt="Frame from the source footage behind Exhibit A, shown 16:9" fetchpriority="high">
+            <div class="mon__dim" aria-hidden="true"></div>
+            <div class="mon__bar label" aria-hidden="true"><span><i class="rec"></i>REC / Source feed 16:9</span><time data-tc>04:12:08</time></div>
+            <p class="cap cap--mon" data-hero-cap="mon" aria-hidden="true"><span class="w y">It</span> <span class="w">was</span> <span class="w">a</span> <span class="w">professional</span> <span class="w">hit,</span></p>
+            <div class="mon__wave" aria-hidden="true"><i style="--h:69%"></i><i style="--h:83%"></i><i style="--h:71%"></i><i style="--h:69%"></i><i style="--h:77%"></i><i style="--h:87%"></i><i style="--h:36%"></i><i style="--h:35%"></i><i style="--h:77%"></i><i style="--h:72%"></i><i style="--h:92%"></i><i style="--h:90%"></i><i style="--h:35%"></i><i style="--h:24%"></i><i style="--h:69%"></i><i style="--h:50%"></i><i style="--h:30%"></i><i style="--h:23%"></i><i style="--h:80%"></i><i style="--h:100%"></i><i style="--h:93%"></i><i style="--h:17%"></i><i style="--h:88%"></i><i style="--h:62%"></i><i style="--h:69%"></i><i style="--h:95%"></i><i style="--h:90%"></i><i style="--h:95%"></i><i style="--h:32%"></i><i style="--h:91%"></i><i style="--h:13%"></i><i style="--h:79%"></i><i style="--h:20%"></i><i style="--h:19%"></i><i style="--h:16%"></i><i style="--h:36%"></i><i style="--h:42%"></i><i style="--h:88%"></i><i style="--h:15%"></i><i style="--h:71%"></i><i style="--h:53%"></i><i style="--h:68%"></i><i style="--h:87%"></i><i style="--h:37%"></i><i style="--h:78%"></i><i style="--h:41%"></i><i style="--h:93%"></i><i style="--h:49%"></i><i style="--h:75%"></i><i style="--h:12%"></i><i style="--h:96%"></i><i style="--h:22%"></i><i style="--h:70%"></i><i style="--h:95%"></i><i style="--h:47%"></i><i style="--h:64%"></i><i style="--h:82%"></i><i style="--h:22%"></i><i style="--h:44%"></i><i style="--h:52%"></i><i style="--h:41%"></i><i style="--h:77%"></i><i style="--h:48%"></i><i style="--h:15%"></i><b class="mon__ph"></b></div>
+            <div class="crop" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="label">9:16</span></div>
+            <div class="mon__flash" aria-hidden="true"></div>
           </div>
-          <p class="hint">Click or tap the frame to play the clip.</p>
         </div>
-        <figcaption class="ex__meta">
-          <p class="ex__id"><span class="label">Exhibit A</span> <time class="tc" datetime="PT1M21S">00:01:21</time></p>
-          <p class="ex__src" data-fact="client">Original Gangsters News</p>
-          <p class="ex__link"><a data-fact="exhibits.a.link" data-fact-href="exhibits.a.url" href="https://www.facebook.com/reel/1133912412333545" target="_blank" rel="noopener">View on Facebook</a></p>
-        </figcaption>
-      </figure>
 
-      <div class="hero__proof">
-        <p class="views"><span class="label">Exhibit A</span> <b class="stat" data-fact="exhibits.a.views">95,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
-        <blockquote class="quote">
-          <p>&ldquo;<span data-fact="quote">You are the X factor and exactly what I needed to move the brand forward.</span>&rdquo;</p>
-          <footer class="label"><span data-fact="person">Scott Burnstein</span>, <span data-fact="client">Original Gangsters News</span></footer>
-        </blockquote>
+        <a class="short" href="#exhibit-a" data-cur aria-label="Exhibit A, a 1 minute 21 second Short. Go to the player.">
+          <img src="/media/poster-a.jpg" width="540" height="960" alt="">
+          <p class="cap cap--short" data-hero-cap="short" aria-hidden="true"><span class="w y">It</span> <span class="w">was</span> <span class="w">a</span><br><span class="w">professional</span> <span class="w">hit,</span></p>
+          <span class="short__tag label" aria-hidden="true"><i class="rec"></i>Short / 9:16</span>
+        </a>
+
+        <div class="l3">
+          <span class="l3__tag label">Exhibit A</span>
+          <p class="l3__body"><b class="l3__num" aria-hidden="true" data-count>95,000+</b><span class="sr" data-fact="exhibits.a.views">95,000+</span> <span class="l3__txt" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
+        </div>
       </div>
 
       <div class="hero__cta">
-        <a class="cta" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request">Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</a>
+        <a class="cta" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request"><span>Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</span></a>
       </div>
 
     </div>
   </section>
 
-  <!-- 2. PROOF -->
-  <section class="sec proof" aria-labelledby="h-proof">
-    <div class="wrap proof__grid">
-      <h2 id="h-proof">I make the Shorts and Reels for Scott Burnstein&rsquo;s <span class="hl">Original Gangsters News.</span></h2>
+  <div class="marq" aria-hidden="true"><div class="marq__t"><span>Shorts &middot; Reels &middot; TikTok &middot; 48H delivery &middot;&nbsp;</span><span>Shorts &middot; Reels &middot; TikTok &middot; 48H delivery &middot;&nbsp;</span><span>Shorts &middot; Reels &middot; TikTok &middot; 48H delivery &middot;&nbsp;</span><span>Shorts &middot; Reels &middot; TikTok &middot; 48H delivery &middot;&nbsp;</span></div></div>
 
-      <figure class="ex ex--b" id="exhibit-b">
-        <div class="ex__media">
-          <div class="stage" data-cap="b">
-            <video preload="none" playsinline controls poster="/media/poster-b.jpg" width="720" height="1280" aria-label="Exhibit B, a Reel for Original Gangsters News, 1 minute 51 seconds">
-              <source src="/media/exhibit-b.mp4" type="video/mp4">
-              <track kind="captions" src="/media/exhibit-b.vtt" srclang="en" label="English">
-              <a href="https://www.instagram.com/reel/DgQtB_MkbBv/">Watch Exhibit B on Instagram</a>
-            </video>
-            <p class="cap"><span class="w y">Number</span> <span class="w">one</span> <span class="w">Hells</span></p>
-            <span class="load" aria-hidden="true">Loading</span>
-            <button class="play" type="button"><span class="sr">Play Exhibit B, 1 minute 51 seconds</span></button>
+  <!-- 2. SCROLL STORY: From VOD to Short -->
+  <section class="story" id="story" aria-labelledby="h-story" data-story>
+    <div class="story__pin">
+      <div class="wrap story__in">
+        <div class="story__top">
+          <div class="story__title rv">
+            <p class="label">Process / 4 steps</p>
+            <h2 id="h-story">From VOD to Short.</h2>
           </div>
-          <p class="hint">Hover or tap the frame for captions.</p>
+          <ol class="steps">
+            <li class="step" style="--a:.02"><span class="n" aria-hidden="true">01</span><h3>Find the moments</h3><p>I go through the whole episode or stream for the parts that stand alone.</p>
+              <div class="mv mv--1" aria-hidden="true" data-mv><div class="bars bars--m"><i style="--h:22%"></i><i style="--h:44%"></i><i style="--h:22%"></i><i style="--h:38%"></i><i style="--h:25%"></i><i style="--h:23%"></i><i class="sp" style="--h:67%;--t:.18"></i><i class="sp" style="--h:99%;--t:.18"></i><i class="sp" style="--h:65%;--t:.18"></i><i style="--h:29%"></i><i style="--h:26%"></i><i style="--h:24%"></i><i style="--h:26%"></i><i style="--h:38%"></i><i style="--h:44%"></i><i style="--h:19%"></i><i style="--h:40%"></i><i style="--h:17%"></i><i class="sp" style="--h:61%;--t:.36"></i><i class="sp" style="--h:73%;--t:.36"></i><i class="sp" style="--h:59%;--t:.36"></i><i style="--h:46%"></i><i style="--h:30%"></i><i style="--h:29%"></i><i style="--h:39%"></i><i style="--h:30%"></i><i style="--h:40%"></i><i style="--h:45%"></i><i style="--h:32%"></i><i style="--h:25%"></i><i class="sp" style="--h:60%;--t:.54"></i><i class="sp" style="--h:74%;--t:.54"></i><i class="sp" style="--h:65%;--t:.54"></i><i style="--h:44%"></i><i style="--h:18%"></i><i style="--h:31%"></i><i style="--h:27%"></i><i style="--h:27%"></i><i style="--h:15%"></i><i style="--h:18%"></i></div></div></li>
+            <li class="step" style="--a:.26"><span class="n" aria-hidden="true">02</span><h3>Cut vertical</h3><p>Each one becomes a 9:16 clip, 1080x1920.</p>
+              <div class="mv mv--2" aria-hidden="true" data-mv>
+                <div class="tl tl--m"><i class="mk" style="--x:17;--tm:.06"></i><i class="mk" style="--x:46;--tm:.18"></i><i class="mk" style="--x:76;--tm:.30"></i></div>
+                <div class="cards cards--m"><div class="slot" style="--ta:.22;--x:17" ><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">This</span> <span class="" style="--i:1">is</span> <span class="" style="--i:2">the</span> <span class="lw" style="--i:3">moment</span></p></div><b class="tag">Shorts</b></div><div class="slot" style="--ta:.34;--x:46" ><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">Timed</span> <span class="" style="--i:1">to</span> <span class="" style="--i:2">every</span> <span class="lw" style="--i:3">word</span></p></div><b class="tag">TikTok</b></div><div class="slot" style="--ta:.46;--x:76" ><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">Ready</span> <span class="" style="--i:1">to</span> <span class="" style="--i:2">post</span> <span class="lw" style="--i:3">now</span></p></div><b class="tag">Reels</b></div></div>
+              </div></li>
+            <li class="step" style="--a:.52"><span class="n" aria-hidden="true">03</span><h3>Caption word by word</h3><p>Every word timed to the voice, every name checked.</p>
+              <div class="mv mv--3" aria-hidden="true" data-mv><div class="cards cards--m3"><div class="slot slot--m3"><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">This</span> <span class="" style="--i:1">is</span> <span class="" style="--i:2">the</span> <span class="lw" style="--i:3">moment</span></p></div></div></div></div></li>
+            <li class="step" style="--a:.76"><span class="n" aria-hidden="true">04</span><h3>Delivered in 48h</h3><p>Within 48 hours you get the clips.</p>
+              <div class="mv mv--4" aria-hidden="true" data-mv><div class="cards cards--m"><div class="slot slot--m4"><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">This</span> <span class="" style="--i:1">is</span> <span class="" style="--i:2">the</span> <span class="lw" style="--i:3">moment</span></p></div><b class="tag">Shorts</b></div><div class="slot slot--m4"><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">Timed</span> <span class="" style="--i:1">to</span> <span class="" style="--i:2">every</span> <span class="lw" style="--i:3">word</span></p></div><b class="tag">TikTok</b></div><div class="slot slot--m4"><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">Ready</span> <span class="" style="--i:1">to</span> <span class="" style="--i:2">post</span> <span class="lw" style="--i:3">now</span></p></div><b class="tag">Reels</b></div></div><p class="stamp stamp--m">Delivered / 48h</p></div></li>
+          </ol>
         </div>
-        <figcaption class="ex__meta">
-          <p class="ex__id"><span class="label">Exhibit B</span> <time class="tc" datetime="PT1M51S">00:01:51</time></p>
-          <p class="ex__src" data-fact="client">Original Gangsters News</p>
-          <p class="ex__views"><b class="stat" data-fact="exhibits.b.views">67,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
-          <p class="ex__link"><a data-fact="exhibits.b.link" data-fact-href="exhibits.b.url" href="https://www.instagram.com/reel/DgQtB_MkbBv/" target="_blank" rel="noopener">View on Instagram</a></p>
-        </figcaption>
-      </figure>
 
-      <figure class="ex ex--c" id="exhibit-c">
-        <div class="ex__media">
-          <div class="stage" data-cap="c">
-            <video preload="none" playsinline controls poster="/media/poster-c.jpg" width="720" height="1280" aria-label="Exhibit C, a Reel for Original Gangsters News, 2 minutes 53 seconds">
-              <source src="/media/exhibit-c.mp4" type="video/mp4">
-              <track kind="captions" src="/media/exhibit-c.vtt" srclang="en" label="English">
-              <a href="https://www.facebook.com/reel/1113387791533594">Watch Exhibit C on Facebook</a>
-            </video>
-            <p class="cap"><span class="w y">in</span> <span class="w">the</span> <span class="w">last</span></p>
-            <span class="load" aria-hidden="true">Loading</span>
-            <button class="play" type="button"><span class="sr">Play Exhibit C, 2 minutes 53 seconds</span></button>
+        <div class="sd" aria-hidden="true">
+          <div class="sd__chat">
+            <span class="sd__lab">Chat activity</span>
+            <div class="bars"><i style="--h:18%"></i><i style="--h:20%"></i><i style="--h:39%"></i><i style="--h:20%"></i><i style="--h:32%"></i><i style="--h:38%"></i><i style="--h:18%"></i><i style="--h:15%"></i><i style="--h:14%"></i><i style="--h:27%"></i><i style="--h:27%"></i><i class="sp" style="--h:59%;--t:.03"></i><i class="sp" style="--h:85%;--t:.03"></i><i class="sp" style="--h:70%;--t:.03"></i><i style="--h:39%"></i><i style="--h:40%"></i><i style="--h:18%"></i><i style="--h:26%"></i><i style="--h:31%"></i><i style="--h:35%"></i><i style="--h:19%"></i><i style="--h:33%"></i><i style="--h:35%"></i><i style="--h:14%"></i><i style="--h:40%"></i><i style="--h:21%"></i><i style="--h:22%"></i><i style="--h:29%"></i><i style="--h:20%"></i><i style="--h:14%"></i><i style="--h:17%"></i><i style="--h:43%"></i><i class="sp" style="--h:73%;--t:.09"></i><i class="sp" style="--h:75%;--t:.09"></i><i class="sp" style="--h:79%;--t:.09"></i><i style="--h:26%"></i><i style="--h:42%"></i><i style="--h:46%"></i><i style="--h:26%"></i><i style="--h:22%"></i><i style="--h:40%"></i><i style="--h:38%"></i><i style="--h:21%"></i><i style="--h:39%"></i><i style="--h:40%"></i><i style="--h:27%"></i><i style="--h:14%"></i><i style="--h:31%"></i><i style="--h:33%"></i><i style="--h:15%"></i><i style="--h:27%"></i><i style="--h:25%"></i><i style="--h:39%"></i><i style="--h:20%"></i><i class="sp" style="--h:59%;--t:.15"></i><i class="sp" style="--h:74%;--t:.15"></i><i class="sp" style="--h:64%;--t:.15"></i><i style="--h:42%"></i><i style="--h:30%"></i><i style="--h:14%"></i><i style="--h:35%"></i><i style="--h:32%"></i><i style="--h:38%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:19%"></i><i style="--h:27%"></i><i style="--h:29%"></i><i style="--h:14%"></i><i style="--h:37%"></i><i style="--h:37%"></i><i style="--h:43%"></i></div>
           </div>
-          <p class="hint">Hover or tap the frame for captions.</p>
+          <div class="sd__tl">
+            <span class="sd__lab">VOD / 4:12:08</span>
+            <div class="tl">
+              <i class="seg" style="--x:17;--tm:.24"></i><i class="seg" style="--x:46;--tm:.28"></i><i class="seg" style="--x:76;--tm:.32"></i>
+              <i class="mk" style="--x:17;--tm:.24"></i><i class="mk" style="--x:46;--tm:.28"></i><i class="mk" style="--x:76;--tm:.32"></i>
+            </div>
+            <div class="tl__tc"><span>00:00:00</span><span>01:00:00</span><span>02:00:00</span><span>03:00:00</span><span>04:00:00</span></div>
+          </div>
+          <div class="sd__out">
+            <p class="ready"><span style="--i:0">Ready for</span><span style="--i:1">Shorts /</span><span style="--i:2">TikTok /</span><span style="--i:3">Reels</span></p>
+            <div class="cards"><div class="slot" style="--ta:.38;--x:17" ><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">This</span> <span class="" style="--i:1">is</span> <span class="" style="--i:2">the</span> <span class="lw" style="--i:3">moment</span></p></div><b class="tag">Shorts</b></div><div class="slot" style="--ta:.41;--x:46" ><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">Timed</span> <span class="" style="--i:1">to</span> <span class="" style="--i:2">every</span> <span class="lw" style="--i:3">word</span></p></div><b class="tag">TikTok</b></div><div class="slot" style="--ta:.44;--x:76" ><div class="card"><div class="card__top"><i></i><i></i></div><div class="card__vid"><i class="hd"></i><i class="bd"></i></div><p class="card__cap"><span class="" style="--i:0">Ready</span> <span class="" style="--i:1">to</span> <span class="" style="--i:2">post</span> <span class="lw" style="--i:3">now</span></p></div><b class="tag">Reels</b></div></div>
+            <p class="stamp stamp--d">Delivered / 48h</p>
+          </div>
         </div>
-        <figcaption class="ex__meta">
-          <p class="ex__id"><span class="label">Exhibit C</span> <time class="tc" datetime="PT2M53S">00:02:53</time></p>
-          <p class="ex__src" data-fact="client">Original Gangsters News</p>
-          <p class="ex__views"><b class="stat" data-fact="exhibits.c.views">40,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
-          <p class="ex__link"><a data-fact="exhibits.c.link" data-fact-href="exhibits.c.url" href="https://www.facebook.com/reel/1113387791533594" target="_blank" rel="noopener">View on Facebook</a></p>
-        </figcaption>
-      </figure>
+      </div>
     </div>
   </section>
 
-  <!-- 3. WHAT EVERY CLIP GETS -->
+  <div class="marq marq--y" aria-hidden="true"><div class="marq__t marq__t--r"><span>Shorts &middot; Reels &middot; TikTok &middot; 48H delivery &middot;&nbsp;</span><span>Shorts &middot; Reels &middot; TikTok &middot; 48H delivery &middot;&nbsp;</span><span>Shorts &middot; Reels &middot; TikTok &middot; 48H delivery &middot;&nbsp;</span><span>Shorts &middot; Reels &middot; TikTok &middot; 48H delivery &middot;&nbsp;</span></div></div>
+
+  <!-- 3. STREAMERS: the biggest section. Own visual mode. Illustrative visuals only. -->
+  <section class="str" id="streamers" aria-labelledby="h-str">
+    <div class="str__fx" aria-hidden="true"></div>
+    <div class="wrap str__grid">
+
+      <div class="str__main">
+        <p class="str__live rv">
+          <span class="badge"><i class="dot"></i>Live</span>
+          <span class="viewers" aria-hidden="true"><b data-viewers>12,408</b> watching</span>
+          <span class="label str__plat">Twitch / Kick</span>
+        </p>
+        <h2 id="h-str" class="rv">Live on Twitch or Kick? <span class="hl2">I cut the stream into Shorts.</span></h2>
+        <p class="str__genres rv" aria-label="GTA RP, FPS and IRL streams"><span>GTA RP</span><span>FPS</span><span>IRL</span></p>
+
+        <div class="str__text rv">
+          <p class="lead lead--wide">Clips from your streams with your facecam on top, the moment, captions and a hook title.</p>
+          <dl class="spec spec--str">
+            <div><dt class="label">Platforms</dt><dd>Twitch and Kick.</dd></div>
+            <div><dt class="label">Turnaround</dt><dd>Clips usually <span class="hl">within 48 hours</span> of the stream ending.</dd></div>
+          </dl>
+        </div>
+
+        <figure class="rig rv">
+          <div class="rig__row" aria-hidden="true">
+            <div class="rig__wide">
+              <span class="rig__tag label">16:9 / Stream</span>
+              <div class="game"><i class="mini"></i><i class="hp"></i><i class="xh"></i><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i></div>
+              <div class="cam"><i class="face"></i><i class="sh"></i></div>
+              <i class="br br--cam"></i><i class="br br--game"></i>
+            </div>
+            <div class="rig__arrow"><i></i></div>
+            <div class="rig__tall">
+              <span class="rig__tag label">9:16 / Short</span>
+              <div class="rs rs--cam"><div class="cam"><i class="face"></i><i class="sh"></i></div><em class="label">Facecam</em></div>
+              <div class="rs rs--game"><div class="game"><i class="mini"></i><i class="hp"></i><i class="xh"></i><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i></div><em class="label">Gameplay</em></div>
+              <div class="rs rs--cap"><p><span class="w y">Word</span> <span class="w">by</span> <span class="w">word</span></p><em class="label">Captions</em></div>
+            </div>
+          </div>
+          <figcaption>Facecam on top. The moment underneath. Captions on every word.</figcaption>
+        </figure>
+        <p class="fine">Illustrative overlay. Not a real stream, chat or viewer count.</p>
+      </div>
+
+      <aside class="chat" aria-hidden="true">
+        <p class="chat__head label"><span class="badge"><i class="dot"></i>Live</span> Stream chat</p>
+        <div class="chat__view"><ul class="chat__list">
+          <li><b>nightowl_77</b> that was clean</li>
+          <li><b>clutch_or_kick</b> CLIP THAT</li>
+          <li><b>rp_enjoyer</b> no way he said that</li>
+          <li><b>lowpoly_lad</b> run it back</li>
+          <li><b>frame_by_frame</b> that is a Short</li>
+          <li><b>mod_on_duty</b> keep chat moving</li>
+          <li><b>popcorn.exe</b> W</li>
+          <li><b>late_sub</b> cam on top please</li>
+          <li><b>headshot_hal</b> are you kidding</li>
+          <li><b>irl_walker</b> chat is cooking</li>
+          <li><b>quiet_viewer</b> that ending though</li>
+          <li><b>pixel_nomad</b> post that one</li>
+          <li><b>nightowl_77</b> that was clean</li>
+          <li><b>clutch_or_kick</b> CLIP THAT</li>
+          <li><b>rp_enjoyer</b> no way he said that</li>
+          <li><b>lowpoly_lad</b> run it back</li>
+          <li><b>frame_by_frame</b> that is a Short</li>
+          <li><b>mod_on_duty</b> keep chat moving</li>
+          <li><b>popcorn.exe</b> W</li>
+          <li><b>late_sub</b> cam on top please</li>
+          <li><b>headshot_hal</b> are you kidding</li>
+          <li><b>irl_walker</b> chat is cooking</li>
+          <li><b>quiet_viewer</b> that ending though</li>
+          <li><b>pixel_nomad</b> post that one</li>
+        </ul></div>
+      </aside>
+    </div>
+
+    <!--
+    STREAMER EXHIBIT SLOT (OFF). Nothing in this comment renders.
+    When a streamer has given written permission to be shown, add their clip here
+    as a fourth case file, using the same markup as Exhibit A to C in the proof
+    section below. Do not use any streamer's footage, name or face before then.
+    -->
+  </section>
+
+  <!-- 4. PROOF: evidence board -->
+  <section class="sec proof" aria-labelledby="h-proof">
+    <div class="wrap">
+      <header class="proof__head">
+        <p class="label rv">Evidence / 3 exhibits</p>
+        <h2 id="h-proof" class="rv">I make the Shorts and Reels for Scott Burnstein&rsquo;s <span class="hl">Original Gangsters News.</span></h2>
+        <blockquote class="quote memo rv">
+          <span class="memo__tag label">Client statement on file</span>
+          <p>&ldquo;<span data-fact="quote">You are the X factor and exactly what I needed to move the brand forward.</span>&rdquo;</p>
+          <footer class="label"><span data-fact="person">Scott Burnstein</span>, <span data-fact="client">Original Gangsters News</span></footer>
+        </blockquote>
+      </header>
+
+      <div class="files">
+
+        <figure class="file file--a rv" id="exhibit-a">
+          <div class="file__deco" aria-hidden="true"><span class="file__tab label">Case 001 / Exhibit A</span><i class="strip strip--l"></i><i class="strip strip--r"></i><svg class="pclip" viewBox="0 0 24 64" focusable="false"><path d="M7 20v28a5 5 0 0 0 10 0V12a8 8 0 0 0-16 0v34a11 11 0 0 0 22 0V16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <div class="ex__media frame">
+            <div class="stage" data-cap="a" data-cur>
+              <video preload="none" playsinline poster="/media/poster-a.jpg" width="720" height="1280" aria-label="Exhibit A, a Reel for Original Gangsters News, 1 minute 21 seconds">
+                <source src="/media/exhibit-a.mp4" type="video/mp4">
+                <track kind="captions" src="/media/exhibit-a.vtt" srclang="en" label="English">
+                <a href="https://www.facebook.com/reel/1133912412333545">Watch Exhibit A on Facebook</a>
+              </video>
+              <p class="cap"><span class="w y">It</span> <span class="w">was</span> <span class="w">a</span><br><span class="w">professional</span> <span class="w">hit,</span></p>
+              <span class="load" aria-hidden="true">Loading</span>
+              <button class="play" type="button"><span class="sr">Play Exhibit A, 1 minute 21 seconds</span></button>
+            </div>
+            <p class="hint">Hover or tap the frame for captions. Click to play.</p>
+          </div>
+          <figcaption class="file__notes">
+            <dl class="notes">
+              <div><dt>File</dt><dd>Exhibit A</dd></div>
+              <div><dt>Client</dt><dd data-fact="client">Original Gangsters News</dd></div>
+              <div><dt>Format</dt><dd>Reel, 9:16, captioned</dd></div>
+              <div><dt>Runtime</dt><dd><time class="tc" datetime="PT1M21S">00:01:21</time></dd></div>
+              <div><dt>Posted on</dt><dd data-fact="exhibits.a.platform">Facebook</dd></div>
+            </dl>
+            <p class="ex__views"><b class="stat" data-fact="exhibits.a.views">95,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
+            <p class="ex__link"><a data-fact="exhibits.a.link" data-fact-href="exhibits.a.url" href="https://www.facebook.com/reel/1133912412333545" target="_blank" rel="noopener">View on Facebook</a></p>
+          </figcaption>
+        </figure>
+
+        <figure class="file file--b rv" id="exhibit-b">
+          <div class="file__deco" aria-hidden="true"><span class="file__tab label">Case 002 / Exhibit B</span><i class="strip strip--l"></i><i class="strip strip--r"></i><svg class="pclip" viewBox="0 0 24 64" focusable="false"><path d="M7 20v28a5 5 0 0 0 10 0V12a8 8 0 0 0-16 0v34a11 11 0 0 0 22 0V16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <div class="ex__media frame">
+            <div class="stage" data-cap="b" data-cur>
+              <video preload="none" playsinline poster="/media/poster-b.jpg" width="720" height="1280" aria-label="Exhibit B, a Reel for Original Gangsters News, 1 minute 51 seconds">
+                <source src="/media/exhibit-b.mp4" type="video/mp4">
+                <track kind="captions" src="/media/exhibit-b.vtt" srclang="en" label="English">
+                <a href="https://www.instagram.com/reel/DgQtB_MkbBv/">Watch Exhibit B on Instagram</a>
+              </video>
+              <p class="cap"><span class="w y">Number</span> <span class="w">one</span> <span class="w">Hells</span></p>
+              <span class="load" aria-hidden="true">Loading</span>
+              <button class="play" type="button"><span class="sr">Play Exhibit B, 1 minute 51 seconds</span></button>
+            </div>
+            <p class="hint">Hover or tap the frame for captions. Click to play.</p>
+          </div>
+          <figcaption class="file__notes">
+            <dl class="notes">
+              <div><dt>File</dt><dd>Exhibit B</dd></div>
+              <div><dt>Client</dt><dd data-fact="client">Original Gangsters News</dd></div>
+              <div><dt>Format</dt><dd>Reel, 9:16, captioned</dd></div>
+              <div><dt>Runtime</dt><dd><time class="tc" datetime="PT1M51S">00:01:51</time></dd></div>
+              <div><dt>Posted on</dt><dd data-fact="exhibits.b.platform">Instagram</dd></div>
+            </dl>
+            <p class="ex__views"><b class="stat" data-fact="exhibits.b.views">67,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
+            <p class="ex__link"><a data-fact="exhibits.b.link" data-fact-href="exhibits.b.url" href="https://www.instagram.com/reel/DgQtB_MkbBv/" target="_blank" rel="noopener">View on Instagram</a></p>
+          </figcaption>
+        </figure>
+
+        <figure class="file file--c rv" id="exhibit-c">
+          <div class="file__deco" aria-hidden="true"><span class="file__tab label">Case 003 / Exhibit C</span><i class="strip strip--l"></i><i class="strip strip--r"></i><svg class="pclip" viewBox="0 0 24 64" focusable="false"><path d="M7 20v28a5 5 0 0 0 10 0V12a8 8 0 0 0-16 0v34a11 11 0 0 0 22 0V16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <div class="ex__media frame">
+            <div class="stage" data-cap="c" data-cur>
+              <video preload="none" playsinline poster="/media/poster-c.jpg" width="720" height="1280" aria-label="Exhibit C, a Reel for Original Gangsters News, 2 minutes 53 seconds">
+                <source src="/media/exhibit-c.mp4" type="video/mp4">
+                <track kind="captions" src="/media/exhibit-c.vtt" srclang="en" label="English">
+                <a href="https://www.facebook.com/reel/1113387791533594">Watch Exhibit C on Facebook</a>
+              </video>
+              <p class="cap"><span class="w y">in</span> <span class="w">the</span> <span class="w">last</span></p>
+              <span class="load" aria-hidden="true">Loading</span>
+              <button class="play" type="button"><span class="sr">Play Exhibit C, 2 minutes 53 seconds</span></button>
+            </div>
+            <p class="hint">Hover or tap the frame for captions. Click to play.</p>
+          </div>
+          <figcaption class="file__notes">
+            <dl class="notes">
+              <div><dt>File</dt><dd>Exhibit C</dd></div>
+              <div><dt>Client</dt><dd data-fact="client">Original Gangsters News</dd></div>
+              <div><dt>Format</dt><dd>Reel, 9:16, captioned</dd></div>
+              <div><dt>Runtime</dt><dd><time class="tc" datetime="PT2M53S">00:02:53</time></dd></div>
+              <div><dt>Posted on</dt><dd data-fact="exhibits.c.platform">Facebook</dd></div>
+            </dl>
+            <p class="ex__views"><b class="stat" data-fact="exhibits.c.views">40,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
+            <p class="ex__link"><a data-fact="exhibits.c.link" data-fact-href="exhibits.c.url" href="https://www.facebook.com/reel/1113387791533594" target="_blank" rel="noopener">View on Facebook</a></p>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHAT EVERY CLIP GETS -->
   <section class="sec band band--paper" aria-labelledby="h-gets">
     <div class="wrap two">
-      <h2 id="h-gets">What every clip gets.</h2>
-      <dl class="spec">
+      <h2 id="h-gets" class="rv">What every clip gets.</h2>
+      <dl class="spec rv">
         <div><dt class="label">Format</dt><dd>Vertical, 1080x1920.</dd></div>
         <div><dt class="label">Length</dt><dd>20 seconds to 3 minutes.</dd></div>
         <div><dt class="label">Story</dt><dd>A whole story that starts on a clean sentence and ends on the point.</dd></div>
@@ -184,28 +369,14 @@ PRICE SLOT (switched off, nothing renders):
     </div>
   </section>
 
-  <!-- 4. STREAMERS (text only) -->
-  <section class="sec" aria-labelledby="h-streamers">
-    <div class="wrap two">
-      <h2 id="h-streamers">Streamers.</h2>
-      <div>
-        <p class="lead lead--wide">Clips from your streams with your facecam on top, the moment, captions and a hook title.</p>
-        <dl class="spec">
-          <div><dt class="label">Platforms</dt><dd>Twitch and Kick.</dd></div>
-          <div><dt class="label">Turnaround</dt><dd>Clips usually <span class="hl">within 48 hours</span> of the stream ending.</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. HOW IT WORKS -->
+  <!-- 6. HOW IT WORKS -->
   <section class="sec how" aria-labelledby="h-how">
     <div class="wrap two">
       <div class="how__head">
-        <h2 id="h-how">How it works.</h2>
+        <h2 id="h-how" class="rv">How it works.</h2>
         <p class="stamp" aria-label="Approved before posting">Approved before posting</p>
       </div>
-      <div>
+      <div class="rv">
         <ol class="log">
           <li><span class="n" aria-hidden="true">01</span><p>You send the episode or stream link.</p></li>
           <li><span class="n" aria-hidden="true">02</span><p>Within 48 hours you get the clips.</p></li>
@@ -228,10 +399,10 @@ PRICE SLOT (switched off, nothing renders):
   </section>
   -->
 
-  <!-- 6. CALL TO ACTION (repeat) -->
+  <!-- 7. CALL TO ACTION (repeat) -->
   <section class="sec final" aria-label="Contact">
     <div class="wrap">
-      <a class="cta cta--big" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request">Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</a>
+      <a class="cta cta--big" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request"><span>Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</span></a>
     </div>
   </section>
 
@@ -245,6 +416,7 @@ PRICE SLOT (switched off, nothing renders):
 </footer>
 
 <script type="application/json" id="caps">{"a":{"len":9100,"ev":[[0,80,"It|was|a|^professional|hit,",0],[80,340,"It|was|a|^professional|hit,",1],[340,620,"It|was|a|^professional|hit,",2],[620,2020,"It|was|a|^professional|hit,",3],[2020,2440,"It|was|a|^professional|hit,",4],[2900,4360,"targeted|hit,",0],[4360,4720,"targeted|hit,",1],[4820,5100,"according|to|police",0],[5100,5380,"according|to|police",1],[5380,7000,"according|to|police",2],[7000,7460,"in|BC|and",0],[7460,7860,"in|BC|and",1],[7860,8480,"in|BC|and",2],[8480,9100,"RCMP.",0]]},"b":{"len":6400,"ev":[[0,420,"Number|one|Hells",0],[420,660,"Number|one|Hells",1],[660,900,"Number|one|Hells",2],[900,1100,"Angel|on|a",0],[1100,1540,"Angel|on|a",1],[1540,2300,"Angel|on|a",2],[2300,2680,"day-to-day|basis,",0],[2680,3080,"day-to-day|basis,",1],[3140,3280,"the|number|one",0],[3280,3420,"the|number|one",1],[3420,3580,"the|number|one",2],[3580,3820,"Hells|Angel|In",0],[3820,4020,"Hells|Angel|In",1],[4020,4160,"Hells|Angel|In",2],[4160,4460,"Canada,",0],[4600,4740,"which|makes|him",0],[4740,4940,"which|makes|him",1],[4940,5040,"which|makes|him",2],[5040,5160,"the|number|one",0],[5160,5300,"the|number|one",1],[5300,5460,"the|number|one",2],[5460,5620,"Hells|Angel|in",0],[5620,5840,"Hells|Angel|in",1],[5840,6000,"Hells|Angel|in",2],[6000,6080,"the|world.",0],[6080,6400,"the|world.",1]]},"c":{"len":10760,"ev":[[0,1720,"in|the|last",0],[1720,2020,"in|the|last",1],[2020,2180,"in|the|last",2],[2180,2400,"couple|days,",0],[2400,2600,"couple|days,",1],[3000,4240,"George|Christie,",0],[4240,4700,"George|Christie,",1],[4880,5080,"who's|pushing|80,",0],[5080,5420,"who's|pushing|80,",1],[5420,5700,"who's|pushing|80,",2],[5960,6540,"has|been|out",0],[6540,6720,"has|been|out",1],[6720,7000,"has|been|out",2],[7000,7460,"of|the|Hells",0],[7460,8580,"of|the|Hells",1],[8580,9560,"of|the|Hells",2],[9560,9800,"Angels|for|15",0],[9800,10060,"Angels|for|15",1],[10060,10400,"Angels|for|15",2],[10400,10760,"years.",0]]}}</script>
+<script>window.__run=performance.now();</script>
 <script src="/script.js" defer></script>
 </body>
 </html>
