@@ -57,6 +57,10 @@ h1 .ln{display:block}
 .cta:focus-visible{outline-color:var(--paper)}
 .cta--big{font-size:clamp(20px,4.6vw,40px);max-width:880px;padding:var(--s6)}
 .hero__cta{max-width:560px}
+.hero__proof{border-top:2px solid var(--paper);padding-top:var(--s3)}
+.views{margin:0}
+.views .label{display:block;margin-bottom:var(--s2)}
+.hero__proof .quote{margin-top:var(--s5)}
 
 /* Exhibits: phone-proportion video, case-file meta */
 .ex{margin:0;display:grid;grid-template-columns:minmax(0,56%) minmax(0,1fr);gap:var(--s4);align-items:start}
@@ -74,7 +78,7 @@ h1 .ln{display:block}
 .cap .w.on{color:var(--y);animation:pop .12s ease-out}
 .cap.hide{opacity:0}
 .cap.static{white-space:normal;width:86%;font-size:5.2cqw;line-height:1.25}
-@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.cap .w.on{animation:none}}
 
 /* Play: small, bottom-right, off the face. Native loading spinner hidden; a small label in the corner instead. */
@@ -144,18 +148,18 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
 @media (min-width:768px){
   .sec{padding:var(--s8) 0}
   h2{font-size:clamp(44px,5vw,72px)}
-  .hero__grid{grid-template-columns:minmax(0,1fr) clamp(300px,32vw,460px);grid-template-rows:auto 1fr;column-gap:var(--gut);row-gap:var(--s5);align-items:start}
+  .hero__grid{grid-template-columns:minmax(0,1fr) clamp(300px,32vw,460px);grid-template-rows:auto auto 1fr;column-gap:var(--gut);row-gap:var(--s5);align-items:start}
   h1{font-size:min(17.8cqw,11svh)}
   .hero__head{grid-column:1;grid-row:1}
-  .hero__cta{grid-column:1;grid-row:2;align-self:start}
-  .ex--a{grid-column:2;grid-row:1 / span 2}
+  .hero__proof{grid-column:1;grid-row:2}
+  .hero__cta{grid-column:1;grid-row:3;align-self:start}
+  .ex--a{grid-column:2;grid-row:1 / span 3}
   .ex{grid-template-columns:1fr;gap:var(--s3)}
   .ex--a{width:min(100%,calc((100svh - 200px) * .5625));justify-self:end}
   .ex__id{padding-top:var(--s3)}
   .stat{font-size:56px}
   .proof__grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:var(--s6);align-items:start}
-  .proof h2,.proof .quote{grid-column:1 / -1}
-  .proof .quote{max-width:46ch}
+  .proof h2{grid-column:1 / -1}
   .proof .ex--b{grid-column:1 / span 6;margin:0}
   .proof .ex--c{grid-column:7 / span 6;margin:0}
   .two{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
@@ -176,9 +180,25 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
 @media (min-width:1100px){
   .hero{padding-top:var(--s6)}
   .sec{padding:var(--s9) 0}
-  .proof__grid{grid-template-rows:auto 1fr}
-  .proof h2{grid-column:1 / span 4;grid-row:1;font-size:clamp(40px,3.7vw,56px)}
-  .proof .quote{grid-column:1 / span 4;grid-row:2;align-self:start}
-  .proof .ex--b{grid-column:5 / span 4;grid-row:1 / span 2}
-  .proof .ex--c{grid-column:9 / span 4;grid-row:1 / span 2}
+  .proof__grid{grid-template-rows:auto auto}
+  .proof h2{grid-column:1 / -1;grid-row:1;font-size:clamp(40px,3.7vw,56px)}
+  .proof h2{max-width:22em}
+  .proof .ex--b{grid-column:1 / span 6;grid-row:2}
+  .proof .ex--c{grid-column:7 / span 6;grid-row:2}
+  .proof .ex{grid-template-columns:minmax(0,54%) minmax(0,1fr);gap:var(--gut)}
+}
+/* Hero at 1200+: headline and CTA | stat and quote | clip. Content is capped at about 1240px. */
+@media (min-width:1200px){
+  .hero__grid{--clipw:clamp(300px,calc((100svh - 190px) * .5625),340px);
+    grid-template-columns:minmax(0,1fr) clamp(240px,21vw,290px) var(--clipw);grid-template-rows:auto 1fr;column-gap:var(--gut)}
+  h1{font-size:min(17.8cqw,12svh)}
+  .hero__head{grid-column:1;grid-row:1}
+  .hero__cta{grid-column:1;grid-row:2}
+  .hero__proof{grid-column:2;grid-row:1 / span 2;align-self:start}
+  .ex--a{grid-column:3;grid-row:1 / span 2;width:100%;justify-self:stretch}
+  .hero .stat{font-size:80px}
+  .hero .note{font-size:13px}
+  .hero__proof .quote{margin-top:var(--s6)}
+  .hero__proof .quote p{font-size:30px;line-height:1.28}
+  .hero__proof .quote footer{font-size:13px;margin-top:var(--s4)}
 }
