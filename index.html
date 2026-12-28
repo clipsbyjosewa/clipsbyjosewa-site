@@ -55,6 +55,15 @@ Email subjects and prefilled text are in each link's href.
 <link rel="preload" href="/fonts/montserrat-500.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = "js";</script>
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "https://clipsbyjosewa.com/#organization", "name": "Clips by Josewa", "url": "https://clipsbyjosewa.com/", "logo": "https://clipsbyjosewa.com/apple-touch-icon.png", "email": "josewa@clipsbyjosewa.com" },
+    { "@type": "WebSite", "@id": "https://clipsbyjosewa.com/#website", "name": "Clips by Josewa", "url": "https://clipsbyjosewa.com/", "publisher": { "@id": "https://clipsbyjosewa.com/#organization" } }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="playhead" aria-hidden="true"><i></i></div>
@@ -378,6 +387,9 @@ Email subjects and prefilled text are in each link's href.
         -->
 
       </div>
+      <div class="acts__mail proof__act">
+        <a class="cta" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Sample%20after%20the%20work&amp;body=Link%20to%20my%20episode%20or%20stream%3A%0D%0A%0D%0AWhere%20I%20post%3A%0D%0A"><span>Get a free sample Short</span></a>
+      </div>
     </div>
   </section>
 
@@ -397,6 +409,7 @@ Email subjects and prefilled text are in each link's href.
           <a class="cta" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Agency%20quote&amp;body=Creators%20or%20shows%3A%0D%0A%0D%0AShorts%20per%20month%3A%0D%0A%0D%0ATypical%20video%20length%3A%0D%0A%0D%0AShould%20I%20post%20them%3F%20(yes%2Fno)%3A%0D%0A"><span>Ask for an agency quote</span></a>
           <button class="copy" type="button" data-copy>Copy email</button>
         </div>
+        <p class="points__note agency__pod">Run one podcast? <a href="/podcast-clips">See how I clip podcasts.</a></p>
       </div>
     </div>
   </section>
@@ -429,7 +442,7 @@ Email subjects and prefilled text are in each link's href.
           <li><span class="n" aria-hidden="true">01</span><p>You send the episode or stream link.</p></li>
           <li><span class="n" aria-hidden="true">02</span><p>You get the clips. Usually within 24 hours. Guaranteed within 48.</p></li>
           <li><span class="n" aria-hidden="true">03</span><p>You approve them or name a change. Changes usually back within 24 hours.</p></li>
-          <li><span class="n" aria-hidden="true">04</span><p>You post them, or I can post them for you.</p></li>
+          <li><span class="n" aria-hidden="true">04</span><p>You post them, or I can post them to YouTube, Facebook and Instagram for you.</p></li>
         </ol>
         <p class="lead lead--wide how__note">You keep full control of your channels; <span class="hl">I&nbsp;never need your passwords.</span></p>
       </div>
@@ -448,7 +461,7 @@ Email subjects and prefilled text are in each link's href.
   <section class="sec final" aria-label="Contact">
     <div class="wrap">
       <div class="acts__mail">
-        <a class="cta cta--big" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request"><span>Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</span></a>
+        <a class="cta cta--big" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request&amp;body=Link%20to%20my%20episode%20or%20stream%3A%0D%0A%0D%0AWhere%20I%20post%3A%0D%0A"><span>Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</span></a>
         <button class="copy" type="button" data-copy>Copy email</button>
       </div>
     </div>
@@ -459,6 +472,7 @@ Email subjects and prefilled text are in each link's href.
 <footer class="foot">
   <div class="wrap foot__row">
     <p>Clips by Josewa. Run by Josewa Aghai.</p>
+    <p><a href="/podcast-clips">Podcast clipping service</a></p>
     <p><a href="/terms">Terms &amp; Refunds</a></p>
     <p><a data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Footer%20email"><span data-fact="email">josewa@clipsbyjosewa.com</span></a></p>
   </div>
