@@ -1,4 +1,5 @@
-/* Copy email buttons on /podcast-clips (script.js is homepage-only). Hidden without JS. */
+/* /podcast-clips: Copy email buttons and click-to-play clips (script.js is homepage-only).
+   Without JS the copy buttons are hidden and the videos keep their native controls. */
 (function () {
   "use strict";
   var d = document, email = "josewa@clipsbyjosewa.com";
@@ -28,6 +29,25 @@
     b.addEventListener("click", function () {
       if (navigator.clipboard) navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(oldCopy()); });
       else done(oldCopy());
+    });
+  });
+
+  /* clips: one big play button, then native controls; nothing loads before the click */
+  var videos = d.querySelectorAll(".phone video");
+  videos.forEach(function (v) {
+    var b = v.parentNode.querySelector(".phone__play");
+    function begin() { b.hidden = true; v.controls = true; }
+    v.controls = false;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      begin();
+      v.focus();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener("play", function () {
+      begin();
+      videos.forEach(function (o) { if (o !== v) o.pause(); });
     });
   });
 })();
