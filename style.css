@@ -401,7 +401,7 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
 .phone__play{position:absolute;left:50%;bottom:7%;width:60px;height:60px;margin-left:-30px;border:0;border-radius:50%;background:var(--y);cursor:pointer}
 .phone__play::after{content:"";position:absolute;left:23px;top:20px;width:18px;height:20px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
 .phone__play[hidden]{display:none}
-.pc-sec{padding:var(--s9) 0;text-align:center}
+.pc-sec{padding:72px 0;text-align:center}
 .pc-rule{border-top:1px solid var(--rule)}
 .pc-sec h2{margin-bottom:var(--s8);text-wrap:balance}
 .pc-paper{background:var(--paper);color:var(--ink)}
@@ -413,9 +413,7 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
 .pc-quote footer{margin-top:var(--s5)}
 .pc-pair{display:grid;gap:var(--s8);max-width:740px;margin:0 auto}
 .pc-pair figure{margin:0}
-.pc-pair figcaption{margin-top:var(--s5)}
-.pc-pair figcaption b{display:block;font:400 28px/1.15 var(--display);text-transform:uppercase;letter-spacing:.01em}
-.pc-pair figcaption span{display:block;margin-top:var(--s2);color:var(--mute)}
+.pc-pair figcaption{margin-top:var(--s5);font:400 44px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .pc-get,.pc-steps{display:grid;gap:var(--s6);list-style:none;margin:0;padding:0}
 .pc-get li{border-top:4px solid var(--y);padding-top:var(--s4);font:400 30px/1.15 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
 .pc-steps .n{display:block;font:400 56px/1 var(--display);color:var(--y)}
@@ -428,11 +426,11 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
 .pc-faq summary::after{content:"+";flex:none;font:400 32px/1 var(--display);color:var(--y)}
 .pc-faq details[open] summary::after{content:"\2212"}
 .pc-faq p{margin:0 0 var(--s5);color:var(--mute)}
-.pc-final{padding-bottom:var(--s10)}
+.pc-final{padding-bottom:var(--s9)}
 .pc-final .pc-sub{margin:calc(var(--s6) * -1) auto var(--s6)}
 .pc-final .acts__mail{justify-content:center}
 @media (min-width:768px){
-  .pc-sec{padding:var(--s10) 0}
+  .pc-sec{padding:var(--s9) 0}
   .pc-nums{grid-template-columns:repeat(3,auto);justify-content:space-evenly;column-gap:var(--s6)}
   .pc-nums b{font-size:clamp(60px,7.6vw,104px)}
   .pc-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
