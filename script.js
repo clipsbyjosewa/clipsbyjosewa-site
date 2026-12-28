@@ -35,6 +35,7 @@
   var said = d.createElement("p");
   said.className = "sr";
   said.setAttribute("role", "status");
+  var saidT = 0;
   d.body.appendChild(said);
   function oldCopy(text) {
     var t = d.createElement("textarea"), back = d.activeElement, ok = false;
@@ -48,8 +49,9 @@
     function done(ok) {
       /* if copying is blocked, show the address so it can be copied by hand */
       b.textContent = said.textContent = ok ? "Copied" : F.email;
-      clearTimeout(t);
-      t = setTimeout(function () { b.textContent = label; said.textContent = ""; }, ok ? 2000 : 8000);
+      clearTimeout(t); clearTimeout(saidT);
+      t = setTimeout(function () { b.textContent = label; }, ok ? 2000 : 8000);
+      saidT = setTimeout(function () { said.textContent = ""; }, ok ? 2000 : 8000);
     }
     b.addEventListener("click", function () {
       if (navigator.clipboard) navigator.clipboard.writeText(F.email).then(function () { done(true); }, function () { done(oldCopy(F.email)); });
