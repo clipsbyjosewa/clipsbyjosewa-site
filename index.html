@@ -10,11 +10,6 @@ the markup below as the fallback for visitors with JavaScript off, so after an
 edit search the file for the old value and update it in those few places too.
 Fields: email, subject, client, quote, views, platform, url.
 (Video files, posters and caption timing are separate files in /media.)
-
-PRICE SLOT (switched off, nothing renders):
-  "price": "$000"   <- put the figure here when you switch it on
-  Then find "PRICE SECTION (OFF)" near the bottom of <main> and uncomment it.
-  It shows the price once, enormous, with nothing around it.
 ================================================================================
 -->
 <script type="application/json" id="facts">
@@ -34,13 +29,13 @@ PRICE SLOT (switched off, nothing renders):
 }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clips by Josewa: Shorts from your podcast or stream, done for you</title>
-<meta name="description" content="Vertical clips from your podcast episodes and streams, captioned, titled and ready to post. Send a link to your latest episode or stream and get one finished clip from it first.">
+<title>Clips by Josewa | Shorts for Podcasters and Streamers</title>
+<meta name="description" content="Vertical clips from your podcast or stream, captioned, titled and ready to post. Send a link to your latest episode and get one finished clip first.">
 <link rel="canonical" href="https://clipsbyjosewa.com/">
 <meta name="theme-color" content="#0C0C0B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clips by Josewa">
-<meta property="og:title" content="Clips by Josewa: Shorts from your podcast or stream, done for you">
+<meta property="og:title" content="Clips by Josewa | Shorts for Podcasters and Streamers">
 <meta property="og:description" content="Vertical clips from your episodes and streams, captioned, titled and ready to post.">
 <meta property="og:url" content="https://clipsbyjosewa.com/">
 <meta property="og:image" content="https://clipsbyjosewa.com/og-image.jpg?v=2">
@@ -48,7 +43,7 @@ PRICE SLOT (switched off, nothing renders):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Clips by Josewa: Shorts from your podcast or stream, done for you.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Clips by Josewa: Shorts from your podcast or stream, done for you">
+<meta name="twitter:title" content="Clips by Josewa | Shorts for Podcasters and Streamers">
 <meta name="twitter:description" content="Vertical clips from your episodes and streams, captioned, titled and ready to post.">
 <meta name="twitter:image" content="https://clipsbyjosewa.com/og-image.jpg?v=2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -100,7 +95,7 @@ PRICE SLOT (switched off, nothing renders):
           </div>
 
           <a class="short" href="#exhibit-a" data-cur aria-label="Exhibit A, a 1 minute 21 second Short. Go to the player.">
-            <img src="/media/poster-a.jpg" width="540" height="960" alt="">
+            <img src="/media/poster-a.jpg" width="540" height="960" alt="Vertical Short with a title and captions about a targeted hit">
             <p class="cap cap--short" data-hero-cap="short" aria-hidden="true"><span class="w y">It</span> <span class="w">was</span> <span class="w">a</span><br><span class="w">professional</span> <span class="w">hit,</span></p>
             <span class="short__tag label" aria-hidden="true"><i class="rec"></i>Short / 9:16</span>
           </a>
@@ -114,9 +109,9 @@ PRICE SLOT (switched off, nothing renders):
         <nav class="case" aria-label="Exhibits on file">
           <p class="case__h label">Case index / 3 exhibits on file</p>
           <ul>
-            <li><a href="#exhibit-a"><img src="/media/thumb-a.jpg" width="144" height="256" alt="" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit A</span><b data-fact="exhibits.a.views">95,000+</b><small>views</small></span></a></li>
-            <li><a href="#exhibit-b"><img src="/media/thumb-b.jpg" width="144" height="256" alt="" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit B</span><b data-fact="exhibits.b.views">67,000+</b><small>views</small></span></a></li>
-            <li><a href="#exhibit-c"><img src="/media/thumb-c.jpg" width="144" height="256" alt="" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit C</span><b data-fact="exhibits.c.views">40,000+</b><small>views</small></span></a></li>
+            <li><a href="#exhibit-a"><img src="/media/thumb-a.jpg" width="144" height="256" alt="Vertical Short with a title and captions about a targeted hit" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit A</span><b data-fact="exhibits.a.views">95,000+</b><small>views</small></span></a></li>
+            <li><a href="#exhibit-b"><img src="/media/thumb-b.jpg" width="144" height="256" alt="Vertical Short with a title about a crime boss, from a mob news show" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit B</span><b data-fact="exhibits.b.views">67,000+</b><small>views</small></span></a></li>
+            <li><a href="#exhibit-c"><img src="/media/thumb-c.jpg" width="144" height="256" alt="Vertical Short with a title about a motorcycle club relaunch" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit C</span><b data-fact="exhibits.c.views">40,000+</b><small>views</small></span></a></li>
           </ul>
         </nav>
       </div>
@@ -386,17 +381,6 @@ PRICE SLOT (switched off, nothing renders):
       </div>
     </div>
   </section>
-
-  <!--
-  PRICE SECTION (OFF). Nothing in this comment renders.
-  To switch on: set "price" in the facts block at the top, put the same figure
-  in the <p> below, then delete the comment markers around the <section>.
-  Design: the price once, enormous, with nothing around it (.price in style.css).
-
-  <section class="price" aria-label="Price">
-    <div class="wrap"><p class="price__figure">$000</p></div>
-  </section>
-  -->
 
   <!-- 7. CALL TO ACTION (repeat) -->
   <section class="sec final" aria-label="Contact">

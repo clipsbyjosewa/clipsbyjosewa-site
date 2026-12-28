@@ -364,10 +364,6 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
   .spec>section p{font-size:19px}
 }
 
-/* Price section: designed now, switched off in the HTML. The price, once, enormous, nothing around it. */
-.price{border-top:2px solid var(--paper);padding:var(--s9) 0}
-.price__figure{margin:0;font:400 clamp(140px,40vw,520px)/.85 var(--display);letter-spacing:-.01em}
-
 /* 404 */
 .nf{padding-block:var(--s8) var(--s9)}
 .nf h1{font-size:clamp(120px,40vw,360px)}
