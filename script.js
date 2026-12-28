@@ -28,8 +28,36 @@
     var v = get(F, e.getAttribute("data-fact-href"));
     if (v) e.href = v;
   });
-  var mail = "mailto:" + F.email + "?subject=" + encodeURIComponent(F.subject);
-  d.querySelectorAll("[data-mail]").forEach(function (e) { e.href = mail; });
+  /* each link keeps its own subject and prefilled text; only the address comes from the facts */
+  d.querySelectorAll("[data-mail]").forEach(function (e) { e.href = e.getAttribute("href").replace(/^mailto:[^?]*/, "mailto:" + F.email); });
+
+  /* Copy email buttons (hidden without JS). One shared live region, so "Copied" is announced. */
+  var said = d.createElement("p");
+  said.className = "sr";
+  said.setAttribute("role", "status");
+  var saidT = 0;
+  d.body.appendChild(said);
+  function oldCopy(text) {
+    var t = d.createElement("textarea"), back = d.activeElement, ok = false;
+    t.value = text; t.className = "sr"; d.body.appendChild(t); t.select();
+    try { ok = d.execCommand("copy"); } catch (e) {}
+    t.remove(); if (back) back.focus();
+    return ok;
+  }
+  d.querySelectorAll("[data-copy]").forEach(function (b) {
+    var label = b.textContent, t = 0;
+    function done(ok) {
+      /* if copying is blocked, show the address so it can be copied by hand */
+      b.textContent = said.textContent = ok ? "Copied" : F.email;
+      clearTimeout(t); clearTimeout(saidT);
+      t = setTimeout(function () { b.textContent = label; }, ok ? 2000 : 8000);
+      saidT = setTimeout(function () { said.textContent = ""; }, ok ? 2000 : 8000);
+    }
+    b.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(F.email).then(function () { done(true); }, function () { done(oldCopy(F.email)); });
+      else done(oldCopy(F.email));
+    });
+  });
 
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -90,12 +118,12 @@
     var num = hero.querySelector("[data-count]");
     var tc = hero.querySelector("[data-tc]");
     var finalTxt = num.textContent;
-    num.textContent = finalTxt;
     if (reduce) return;               /* static final state: first caption line, full number */
 
     var monCap = new Cap(mon, C.a.ev, { flat: true });
     var shCap = new Cap(sh, C.a.ev);
     var n = parseInt(finalTxt.replace(/\D/g, ""), 10), plus = /\+\s*$/.test(finalTxt);
+    num.setAttribute("data-final", finalTxt); /* holds the width while it counts */
     num.textContent = "0";
     num.setAttribute("aria-hidden", "true");   /* the ticking number is not announced; the final one is */
 
