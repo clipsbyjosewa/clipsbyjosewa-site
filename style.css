@@ -386,6 +386,25 @@ h2{margin:0;font:400 clamp(40px,11vw,56px)/.98 var(--display);text-transform:upp
   .spec>section p{font-size:19px}
 }
 
+/* Homepage: button after the exhibits, link to the podcast page */
+.proof__act{margin-top:var(--s7)}
+.agency__pod{margin-bottom:0}
+
+/* /podcast-clips */
+.pc-top{padding-block:var(--s6) var(--s7)}
+.pc-top h1{font-size:clamp(40px,11vw,88px);line-height:.98;max-width:16ch}
+.pc-proof{margin:var(--s4) 0 0;max-width:46ch;font-weight:800;border-left:4px solid var(--y);padding-left:var(--s3)}
+.pc-example{overflow-x:clip}
+.pc-file{margin-top:var(--s8)}
+.pc-intro{margin:0 0 var(--s5);max-width:56ch}
+.pc-list{list-style:none;margin:0;padding:0}
+.pc-list li{padding:var(--s4) 0;border-top:1px solid var(--rule);font-size:19px;line-height:1.45}
+.pc-list li:first-child{border-top:2px solid currentColor}
+.pc-list strong{display:block;font-weight:800}
+.spec>section h3{margin:0;font-size:15px;line-height:1.4}
+.pc-back{margin:var(--s5) 0 0}
+.pc-back a{display:inline-flex;align-items:center;min-height:44px}
+
 /* 404 */
 .nf{padding-block:var(--s8) var(--s9)}
 .nf h1{font-size:clamp(120px,40vw,360px)}
