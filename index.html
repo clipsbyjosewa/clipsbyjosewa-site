@@ -8,23 +8,23 @@ EDITABLE FACTS: change facts here, in this one block.
 Each value is written into the page by script.js. The same values are also in
 the markup below as the fallback for visitors with JavaScript off, so after an
 edit search the file for the old value and update it in those few places too.
-Fields: email, subject, client, quote, views, platform, url.
+Fields: email, client, quote, views, platform, url.
+The hero total is NOT here: edit it once, in the data-count element.
+Email subjects and prefilled text are in each link's href.
 (Video files, posters and caption timing are separate files in /media.)
 ================================================================================
 -->
 <script type="application/json" id="facts">
 {
   "email": "josewa@clipsbyjosewa.com",
-  "subject": "Clip request",
   "client": "Original Gangsters News",
   "person": "Scott Burnstein",
   "quote": "You are the X factor and exactly what I needed to move the brand forward.",
   "viewsNote": "total views across YouTube, Instagram and Facebook",
-  "total": { "views": "200,000+", "note": "views across 3 clips" },
   "exhibits": {
-    "a": { "views": "98,000+", "platform": "Facebook",  "link": "View on Facebook",  "url": "https://www.facebook.com/reel/1133912412333545" },
-    "b": { "views": "67,000+", "platform": "Instagram", "link": "View on Instagram", "url": "https://www.instagram.com/reel/DgQtB_MkbBv/" },
-    "c": { "views": "40,000+", "platform": "Facebook",  "link": "View on Facebook",  "url": "https://www.facebook.com/reel/1113387791533594" }
+    "a": { "views": "108,000+", "platform": "Facebook",  "link": "View on Facebook",  "url": "https://www.facebook.com/reel/1133912412333545" },
+    "b": { "views": "137,000+", "platform": "Instagram", "link": "View on Instagram", "url": "https://www.instagram.com/reel/DgQtB_MkbBv/" },
+    "c": { "views": "57,000+", "platform": "Facebook",  "link": "View on Facebook",  "url": "https://www.facebook.com/reel/1113387791533594" }
   }
 }
 </script>
@@ -78,6 +78,14 @@ Fields: email, subject, client, quote, views, platform, url.
         <p class="label hero__kicker"><span class="rec" aria-hidden="true"></span>Case file 001 / Long form in, Shorts out</p>
         <h1 id="h1"><span class="ln">Shorts from</span> <span class="ln">your podcast</span> <span class="ln">or stream,</span> <span class="ln tape">done for you.</span></h1>
         <p class="lead">Vertical clips from your episodes and streams, captioned, titled and ready to post.</p>
+        <div class="acts">
+          <div class="acts__mail">
+            <a class="cta" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Free%20sample%20Short&amp;body=Link%20to%20my%20episode%20or%20stream%3A%0D%0A%0D%0AWhere%20I%20post%3A%0D%0A"><span>Get a free sample Short</span></a>
+            <button class="copy" type="button" data-copy>Copy email</button>
+          </div>
+          <a class="cta cta--line" href="#evidence"><span>See the work</span></a>
+        </div>
+        <p class="acts__note">You approve every clip. No passwords. No lock-in.</p>
       </div>
 
       <div class="hero__r">
@@ -102,22 +110,19 @@ Fields: email, subject, client, quote, views, platform, url.
 
           <div class="l3">
             <span class="l3__tag label">Exhibits A / B / C</span>
-            <p class="l3__body"><b class="l3__num" data-count data-final="200,000+" data-fact="total.views">200,000+</b> <span class="l3__txt" data-fact="total.note">views across 3 clips</span></p>
+            <!-- HERO TOTAL: the one place to edit it. -->
+            <p class="l3__body"><b class="l3__num" data-count>300,000+</b> <span class="l3__txt">views across 3 clips</span></p>
           </div>
         </div>
 
         <nav class="case" aria-label="Exhibits on file">
           <p class="case__h label">Case index / 3 exhibits on file</p>
           <ul>
-            <li><a href="#exhibit-a"><img src="/media/thumb-a.jpg" width="144" height="256" alt="Vertical Short with a title and captions about a targeted hit" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit A</span><b data-fact="exhibits.a.views">98,000+</b><small>views</small></span></a></li>
-            <li><a href="#exhibit-b"><img src="/media/thumb-b.jpg" width="144" height="256" alt="Vertical Short with a title about a crime boss, from a mob news show" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit B</span><b data-fact="exhibits.b.views">67,000+</b><small>views</small></span></a></li>
-            <li><a href="#exhibit-c"><img src="/media/thumb-c.jpg" width="144" height="256" alt="Vertical Short with a title about a motorcycle club relaunch" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit C</span><b data-fact="exhibits.c.views">40,000+</b><small>views</small></span></a></li>
+            <li><a href="#exhibit-a"><img src="/media/thumb-a.jpg" width="144" height="256" alt="Vertical Short with a title and captions about a targeted hit" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit A</span><b data-fact="exhibits.a.views">108,000+</b><small>views</small></span></a></li>
+            <li><a href="#exhibit-b"><img src="/media/thumb-b.jpg" width="144" height="256" alt="Vertical Short with a title about a crime boss, from a mob news show" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit B</span><b data-fact="exhibits.b.views">137,000+</b><small>views</small></span></a></li>
+            <li><a href="#exhibit-c"><img src="/media/thumb-c.jpg" width="144" height="256" alt="Vertical Short with a title about a motorcycle club relaunch" loading="lazy" decoding="async"><span class="case__t"><span class="label">Exhibit C</span><b data-fact="exhibits.c.views">57,000+</b><small>views</small></span></a></li>
           </ul>
         </nav>
-      </div>
-
-      <div class="hero__cta">
-        <a class="cta" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request"><span>Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</span></a>
       </div>
 
     </div>
@@ -191,7 +196,7 @@ Fields: email, subject, client, quote, views, platform, url.
         <div class="str__text rv">
           <p class="lead lead--wide">Clips from your streams with your facecam on top, the moment, captions and a hook title.</p>
           <dl class="spec spec--str">
-            <div><dt class="label">Platforms</dt><dd>Twitch and Kick.</dd></div>
+            <div><dt class="label">Platforms</dt><dd>Twitch, Kick and YouTube.</dd></div>
             <div><dt class="label">Turnaround</dt><dd><span class="hl">Usually within 24 hours.</span> Guaranteed within 48.</dd></div>
           </dl>
         </div>
@@ -245,7 +250,7 @@ Fields: email, subject, client, quote, views, platform, url.
   </section>
 
   <!-- 4. PROOF: evidence board -->
-  <section class="sec proof" aria-labelledby="h-proof">
+  <section class="sec proof" id="evidence" aria-labelledby="h-proof">
     <div class="wrap">
       <header class="proof__head">
         <p class="label rv">Evidence / 3 exhibits</p>
@@ -261,7 +266,7 @@ Fields: email, subject, client, quote, views, platform, url.
         <ul>
           <li><b class="stat">29</b> <span class="label">Shorts posted</span></li>
           <li><b class="stat">850,000+</b> <span class="label">views</span></li>
-          <li><span class="label">Top Reel:</span> <b class="stat">98,000+</b> <span class="label">views</span></li>
+          <li><span class="label">Top clip:</span> <b class="stat">137,000+</b> <span class="label">views</span></li>
         </ul>
         <p>Across YouTube, Facebook and Instagram, November&ndash;December 2026.</p>
       </div>
@@ -291,7 +296,7 @@ Fields: email, subject, client, quote, views, platform, url.
               <div><dt>Runtime</dt><dd><time class="tc" datetime="PT1M21S">00:01:21</time></dd></div>
               <div><dt>Posted on</dt><dd data-fact="exhibits.a.platform">Facebook</dd></div>
             </dl>
-            <p class="ex__views"><b class="stat" data-fact="exhibits.a.views">98,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
+            <p class="ex__views"><b class="stat" data-fact="exhibits.a.views">108,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
             <p class="ex__link"><a data-fact="exhibits.a.link" data-fact-href="exhibits.a.url" href="https://www.facebook.com/reel/1133912412333545" target="_blank" rel="noopener">View on Facebook</a></p>
           </figcaption>
         </figure>
@@ -319,7 +324,7 @@ Fields: email, subject, client, quote, views, platform, url.
               <div><dt>Runtime</dt><dd><time class="tc" datetime="PT1M51S">00:01:51</time></dd></div>
               <div><dt>Posted on</dt><dd data-fact="exhibits.b.platform">Instagram</dd></div>
             </dl>
-            <p class="ex__views"><b class="stat" data-fact="exhibits.b.views">67,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
+            <p class="ex__views"><b class="stat" data-fact="exhibits.b.views">137,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
             <p class="ex__link"><a data-fact="exhibits.b.link" data-fact-href="exhibits.b.url" href="https://www.instagram.com/reel/DgQtB_MkbBv/" target="_blank" rel="noopener">View on Instagram</a></p>
           </figcaption>
         </figure>
@@ -347,11 +352,50 @@ Fields: email, subject, client, quote, views, platform, url.
               <div><dt>Runtime</dt><dd><time class="tc" datetime="PT2M53S">00:02:53</time></dd></div>
               <div><dt>Posted on</dt><dd data-fact="exhibits.c.platform">Facebook</dd></div>
             </dl>
-            <p class="ex__views"><b class="stat" data-fact="exhibits.c.views">40,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
+            <p class="ex__views"><b class="stat" data-fact="exhibits.c.views">57,000+</b> <span class="note" data-fact="viewsNote">total views across YouTube, Instagram and Facebook</span></p>
             <p class="ex__link"><a data-fact="exhibits.c.link" data-fact-href="exhibits.c.url" href="https://www.facebook.com/reel/1113387791533594" target="_blank" rel="noopener">View on Facebook</a></p>
           </figcaption>
         </figure>
 
+        <!--
+        ADD EXHIBIT D or E: copy the figure below to just under this comment, outside it, and fill in
+        CLIENT, FORMAT and LINK. VIEWS is optional: delete its whole <p class="ex__views"> line.
+        For E use "Case 005 / Exhibit E". Then update the two "3 exhibits" labels on this page.
+
+        <figure class="file file--link rv" id="exhibit-d">
+          <div class="file__deco" aria-hidden="true"><span class="file__tab label">Case 004 / Exhibit D</span></div>
+          <figcaption class="file__notes">
+            <dl class="notes">
+              <div><dt>File</dt><dd>Exhibit D</dd></div>
+              <div><dt>Client</dt><dd>CLIENT</dd></div>
+              <div><dt>Format</dt><dd>FORMAT</dd></div>
+            </dl>
+            <p class="ex__views"><b class="stat">VIEWS</b> <span class="note">views</span></p>
+            <p class="ex__link"><a href="LINK" target="_blank" rel="noopener">Watch Exhibit D</a></p>
+          </figcaption>
+        </figure>
+        -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENCIES AND PODCAST NETWORKS -->
+  <section class="sec agency" aria-labelledby="h-agency">
+    <div class="wrap two">
+      <h2 id="h-agency">For agencies and podcast networks.</h2>
+      <div>
+        <p class="lead lead--wide lead--top">You manage the creators. I turn their episodes and streams into Shorts.</p>
+        <ul class="points">
+          <li>One contact for all your shows</li>
+          <li>Delivered without my branding</li>
+          <li>Volume and delivery dates agreed before we start</li>
+        </ul>
+        <p class="points__note">The price depends on how many Shorts you need, how long the videos are and whether I post them. I reply within 24 hours.</p>
+        <div class="acts__mail">
+          <a class="cta" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Agency%20quote&amp;body=Creators%20or%20shows%3A%0D%0A%0D%0AShorts%20per%20month%3A%0D%0A%0D%0ATypical%20video%20length%3A%0D%0A%0D%0AShould%20I%20post%20them%3F%20(yes%2Fno)%3A%0D%0A"><span>Ask for an agency quote</span></a>
+          <button class="copy" type="button" data-copy>Copy email</button>
+        </div>
       </div>
     </div>
   </section>
@@ -391,10 +435,21 @@ Fields: email, subject, client, quote, views, platform, url.
     </div>
   </section>
 
+  <!-- WHO MAKES THEM -->
+  <section class="sec who" aria-labelledby="h-who">
+    <div class="wrap two">
+      <h2 id="h-who">Who makes them.</h2>
+      <p class="lead lead--wide lead--top">I&rsquo;m Josewa. I built my own system for finding and cutting the moments, and I check every clip myself before you see it.</p>
+    </div>
+  </section>
+
   <!-- 7. CALL TO ACTION (repeat) -->
   <section class="sec final" aria-label="Contact">
     <div class="wrap">
-      <a class="cta cta--big" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request"><span>Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</span></a>
+      <div class="acts__mail">
+        <a class="cta cta--big" data-mail href="mailto:josewa@clipsbyjosewa.com?subject=Clip%20request"><span>Email me a link to your latest episode or stream, and I&rsquo;ll send you one finished clip from it first.</span></a>
+        <button class="copy" type="button" data-copy>Copy email</button>
+      </div>
     </div>
   </section>
 
